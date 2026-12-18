@@ -1,50 +1,28 @@
-import { ValidationQueue } from "@/components/ValidationQueue";
-import { db, instrumentLabel, labelOf } from "@/lib/data";
+import { ValidationWorkspace } from "@/components/ValidationWorkspace";
+import { db } from "@/lib/data";
+import { validationQueue } from "@/lib/queue";
 
-function queueLabel(id: string): string {
-  const e = db().entityById.get(id);
-  if (!e) return id;
-  const inst = e.instrument ? instrumentLabel(e.instrument) : "";
-  const code = e.code ? ` · ${e.code}` : "";
-  return `${inst ? inst + code + " — " : ""}${labelOf(id)}`;
-}
-
-export default function ValidationPage() {
-  const { relations, manifest } = db();
-  const queueTypes = new Set([
-    "candidato_gemeo",
-    "evidencia_insuficiente",
-    "equivalencia_parcial",
-    "contribuicao",
-    "contradicao_descricao",
-  ]);
-  const items = relations
-    .filter((r) => r.status === "pendente" || queueTypes.has(r.type))
-    .filter((r) => queueTypes.has(r.type) || (r.origin === "inferida" && r.type === "relacao_tematica" && r.from.startsWith("ind:") && r.to.startsWith("ind:")))
-    .map((r) => ({
-      id: r.id,
-      from: r.from,
-      to: r.to,
-      fromLabel: queueLabel(r.from),
-      toLabel: queueLabel(r.to),
-      type: r.type,
-      origin: r.origin,
-      justification: r.justification,
-      confidence: r.confidence,
-    }));
+export default async function ValidationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ id?: string }>;
+}) {
+  const { id } = await searchParams;
+  const items = validationQueue();
+  const { manifest } = db();
   return (
     <>
-      <h1>Fila de validação</h1>
-      <p className="lead">
-        Esta fila mostra candidatos, equivalências parciais, contribuições e
-        contradições. As demais relações inferidas (tema e mensuração) também
-        nascem pendentes no JSON, mas não entram nesta lista para não misturar
-        classificação com cruzamento. Ontologia{" "}
-        {manifest.ontologyVersion}. Não há banco nesta fase: o histórico humano
-        desta interface fica no navegador; o JSON versionado no código preserva o
-        estado inicial.
-      </p>
-      <ValidationQueue items={items} />
+      <div className="page-head">
+        <h1>Validação humana</h1>
+        <p>
+          Cada item mostra o que está pendente, as duas entidades pelo nome, a evidência
+          de arquivo, aba e linha, e a justificativa. A pessoa aceita, rejeita ou corrige.
+          A fila tem {items.length} itens. As outras relações inferidas de tema e mensuração
+          também nascem pendentes no JSON e não entram nesta lista, para não misturar
+          classificação com cruzamento. Ontologia {manifest.ontologyVersion}.
+        </p>
+      </div>
+      <ValidationWorkspace items={items} initialId={id} />
     </>
   );
 }

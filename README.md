@@ -15,7 +15,7 @@ Não há banco nesta fase. Os dados estão em JSON versionado no repositório.
 2. Normalização: código ISO reconstruído, descrição oficial do PPA pela aba `Descricao_Unidade_Medida`, organizações unificadas.
 3. Ontologia em JSON (`data/knowledge/`).
 4. Classificação semântica e cruzamento feitos pela IA do Cursor, com método e limites em `data/knowledge/analyses.json`.
-5. Interface Next.js: visão geral, instrumentos, entidades, grafo contextualizado, gêmeos lado a lado, diagnósticos e fila de validação.
+5. Interface Next.js no formato de produto: a tela inicial é a exploração do grafo contextualizado, com barra lateral, quantitativos, busca, filtros, legenda e painel da entidade. Catálogos, comparação de gêmeos, diagnósticos e validação humana usam nomes das entidades. A validação mostra pendência, evidência, justificativa e as ações aceitar, rejeitar e corrigir.
 
 ## Regras
 

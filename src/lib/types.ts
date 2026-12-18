@@ -18,7 +18,7 @@ export type Entity = {
   type: string;
   name?: string;
   instrument?: string;
-  code?: string;
+  code?: string | number;
   theme?: string | null;
   subtheme?: string | null;
   concept?: string;
@@ -57,6 +57,9 @@ export type Entity = {
   custos?: unknown[];
   sigla?: string;
   natureza?: string;
+  tipo?: string;
+  deducao?: unknown;
+  valores?: unknown[];
   aliases?: string[];
   definition?: string;
   score?: unknown;

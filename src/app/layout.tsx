@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav";
+import { AppShell } from "@/components/AppShell";
+import { queueIds } from "@/lib/queue";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,10 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR">
       <body>
-        <div className="shell">
-          <Nav />
-          <main className="main">{children}</main>
-        </div>
+        <AppShell queueIds={queueIds()}>{children}</AppShell>
       </body>
     </html>
   );

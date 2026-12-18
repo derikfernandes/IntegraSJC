@@ -13,35 +13,25 @@ export default function InstrumentsPage() {
   ];
   return (
     <>
-      <h1>Catálogo de instrumentos</h1>
-      <p className="lead">
-        Cada instrumento foi lido aba por aba. O que não foi entregue aparece como
-        ausência, sem planejamento de base nova nesta fase.
-      </p>
-      <div className="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Instrumento</th>
-              <th>Tipo</th>
-              <th>Órgão</th>
-              <th>Entidades</th>
-            </tr>
-          </thead>
-          <tbody>
-            {instruments.instruments.map((i) => (
-              <tr key={i.id}>
-                <td>
-                  <Link href={`/instrumentos/${encodeURIComponent(i.id)}`}>{i.name}</Link>
-                  <div className="small muted">{i.id}</div>
-                </td>
-                <td>{i.kind}</td>
-                <td>{i.orgao}</td>
-                <td>{entities.filter((e) => e.instrument === i.id).length}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="page-head">
+        <h1>Catálogo de instrumentos</h1>
+        <p>Cada instrumento foi lido aba por aba. O que não foi entregue aparece como ausência.</p>
+      </div>
+      <div className="grid cards">
+        {instruments.instruments.map((inst) => {
+          const count = entities.filter((e) => e.instrument === inst.id).length;
+          const versions = instruments.versions.filter(
+            (v) => v.instrument === inst.id || (inst.id.startsWith("inst:iso") && v.id === "ver:iso:pit-2026"),
+          );
+          return (
+            <Link key={inst.id} href={`/instrumentos/${encodeURIComponent(inst.id)}`} className="card">
+              <div className="small muted">{inst.kind} · {inst.orgao}</div>
+              <strong>{inst.name}</strong>
+              <div className="small">{count} entidades com este instrumento</div>
+              <div className="small muted">{versions.map((v) => v.label).join(" · ") || "versão não associada neste catálogo"}</div>
+            </Link>
+          );
+        })}
       </div>
 
       <h2>Abas carregadas</h2>
