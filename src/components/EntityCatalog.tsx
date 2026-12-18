@@ -2,84 +2,130 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { instrumentLabel, TYPE_LABEL } from "@/lib/labels";
+import { instrumentLabel, TYPE_COLOR, TYPE_LABEL } from "@/lib/labels";
 
-type Row = {
+export type CatalogRow = {
   id: string;
   type: string;
-  name?: string;
+  name: string;
   instrument?: string;
   code?: string;
-  theme?: string | null;
-  organization?: string | null;
+  theme?: string;
+  organizationId?: string;
+  organization?: string;
   blockedForAnalysis?: boolean;
 };
+
+const PAGE = 40;
 
 export function EntityCatalog({
   rows,
   types,
   instruments,
+  organizations,
+  initialQuery = "",
+  initialType = "",
+  initialInstrument = "",
 }: {
-  rows: Row[];
+  rows: CatalogRow[];
   types: string[];
   instruments: string[];
+  organizations: { id: string; name: string }[];
+  initialQuery?: string;
+  initialType?: string;
+  initialInstrument?: string;
 }) {
-  const [q, setQ] = useState("");
-  const [type, setType] = useState("");
-  const [inst, setInst] = useState("");
+  const [q, setQ] = useState(initialQuery);
+  const [type, setType] = useState(initialType);
+  const [inst, setInst] = useState(initialInstrument);
+  const [org, setOrg] = useState("");
+  const [page, setPage] = useState(0);
+
   const filtered = useMemo(() => {
     const n = q.trim().toLowerCase();
-    return rows.filter((r) => {
-      if (type && r.type !== type) return false;
-      if (inst && r.instrument !== inst) return false;
+    return rows.filter((row) => {
+      if (type && row.type !== type) return false;
+      if (inst && row.instrument !== inst) return false;
+      if (org && row.organizationId !== org) return false;
       if (!n) return true;
-      return `${r.id} ${r.name || ""} ${r.code || ""}`.toLowerCase().includes(n);
+      return `${row.name} ${row.code || ""} ${row.organization || ""} ${row.theme || ""} ${instrumentLabel(row.instrument)}`
+        .toLowerCase()
+        .includes(n);
     });
-  }, [rows, q, type, inst]);
+  }, [rows, q, type, inst, org]);
+
+  const pages = Math.max(1, Math.ceil(filtered.length / PAGE));
+  const safePage = Math.min(page, pages - 1);
+  const slice = filtered.slice(safePage * PAGE, safePage * PAGE + PAGE);
 
   return (
     <>
-      <div className="filters">
-        <input placeholder="Buscar nome, código ou id" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select value={type} onChange={(e) => setType(e.target.value)}>
+      <div className="toolbar">
+        <input
+          placeholder="Buscar por nome, código, tema ou organização"
+          value={q}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setPage(0);
+          }}
+        />
+        <select value={type} onChange={(e) => { setType(e.target.value); setPage(0); }}>
           <option value="">Todos os tipos</option>
-          {types.map((t) => (
-            <option key={t} value={t}>{TYPE_LABEL[t] || t}</option>
+          {types.map((item) => (
+            <option key={item} value={item}>{TYPE_LABEL[item] || item}</option>
           ))}
         </select>
-        <select value={inst} onChange={(e) => setInst(e.target.value)}>
+        <select value={inst} onChange={(e) => { setInst(e.target.value); setPage(0); }}>
           <option value="">Todos os instrumentos</option>
-          {instruments.map((t) => (
-            <option key={t} value={t}>{instrumentLabel(t)}</option>
+          {instruments.map((item) => (
+            <option key={item} value={item}>{instrumentLabel(item)}</option>
           ))}
         </select>
-        <span className="muted small">{filtered.length} registros</span>
+        <select value={org} onChange={(e) => { setOrg(e.target.value); setPage(0); }}>
+          <option value="">Todas as organizações</option>
+          {organizations.map((item) => (
+            <option key={item.id} value={item.id}>{item.name}</option>
+          ))}
+        </select>
+        <span className="muted small">{filtered.length.toLocaleString("pt-BR")} registros</span>
       </div>
       <div className="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Tipo</th>
-              <th>Código</th>
               <th>Nome</th>
+              <th>Tipo</th>
               <th>Instrumento</th>
+              <th>Código</th>
+              <th>Organização</th>
+              <th>Tema</th>
             </tr>
           </thead>
           <tbody>
-            {filtered.slice(0, 250).map((r) => (
-              <tr key={r.id}>
-                <td>{TYPE_LABEL[r.type] || r.type}{r.blockedForAnalysis ? <> <span className="badge block">bloqueado</span></> : null}</td>
-                <td className="small">{r.code || "—"}</td>
+            {slice.map((row) => (
+              <tr key={row.id}>
                 <td>
-                  <Link href={`/entidades/${encodeURIComponent(r.id)}`}>{r.name || r.id}</Link>
+                  <Link className="name-cell" href={`/entidades/${encodeURIComponent(row.id)}`}>{row.name}</Link>
+                  {row.blockedForAnalysis ? <> <span className="badge block">bloqueado</span></> : null}
                 </td>
-                <td className="small">{instrumentLabel(r.instrument)}</td>
+                <td className="type-cell">
+                  <span className="swatch" style={{ background: TYPE_COLOR[row.type] || "#64748b", marginRight: 6 }} />
+                  {TYPE_LABEL[row.type] || row.type}
+                </td>
+                <td className="small">{instrumentLabel(row.instrument)}</td>
+                <td className="small">{row.code || "—"}</td>
+                <td className="small">{row.organization || "—"}</td>
+                <td className="small">{row.theme || "—"}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {filtered.length > 250 && <p className="muted small">Mostrando 250 de {filtered.length}. Refine a busca.</p>}
+      <div className="pager">
+        <button type="button" className="btn" disabled={safePage === 0} onClick={() => setPage(safePage - 1)}>Anterior</button>
+        <span className="small muted">Página {safePage + 1} de {pages}</span>
+        <button type="button" className="btn" disabled={safePage >= pages - 1} onClick={() => setPage(safePage + 1)}>Próxima</button>
+      </div>
     </>
   );
 }

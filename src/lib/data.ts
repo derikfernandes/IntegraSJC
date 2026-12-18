@@ -12,8 +12,12 @@ import { conceptDisplay, themeDisplay } from "./labels";
 
 export {
   INSTRUMENT_LABEL,
+  ORIGIN_LABEL,
+  REL_COLOR,
   REL_LABEL,
+  STATUS_LABEL,
   THEME_DISPLAY,
+  TYPE_COLOR,
   TYPE_LABEL,
   conceptDisplay,
   instrumentLabel,
@@ -98,7 +102,32 @@ export function db() {
 export function labelOf(id: string): string {
   const e = db().entityById.get(id);
   if (!e) return id;
+  return displayName(e);
+}
+
+export function displayName(e: {
+  id: string;
+  type: string;
+  name?: string;
+  sigla?: string;
+  code?: string | number;
+  tipo?: string;
+}): string {
   if (e.type === "Tema") return themeDisplay(e.id, e.name);
   if (e.type === "Conceito") return conceptDisplay(e.name) || e.id;
-  return e.name || e.sigla || id;
+  if (e.type === "Organizacao") {
+    if (e.sigla && e.name && e.sigla !== e.name) return `${e.sigla} · ${e.name}`;
+    return e.name || e.sigla || e.id;
+  }
+  if (e.name) return e.name;
+  if (e.type === "Receita" && e.code != null) {
+    return e.tipo ? `Receita ${e.code} · ${e.tipo}` : `Receita ${e.code}`;
+  }
+  if (e.code != null && e.code !== "") return String(e.code);
+  return e.id;
+}
+
+export function entityCode(code?: string | number | null): string {
+  if (code === null || code === undefined || code === "") return "";
+  return String(code);
 }
