@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-18",
+  "sheets": [
+    {
+      "file": "Base IEGM - 2024 _ 2025.xlsx",
+      "sheet": "BASE COM RESPOSTAS",
+      "rows": 894
+    },
+    {
+      "file": "Indicadores SJC (PIT 2026).xlsx",
+      "sheet": "37120",
+      "rows": 129
+    },
+    {
+      "file": "Indicadores SJC (PIT 2026).xlsx",
+      "sheet": "37122",
+      "rows": 81
+    },
+    {
+      "file": "Indicadores SJC (PIT 2026).xlsx",
+      "sheet": "37123",
+      "rows": 69
+    },
+    {
+      "file": "Indicadores SJC (PIT 2026).xlsx",
+      "sheet": "37125",
+      "rows": 134
+    },
+    {
+      "file": "Indicadores SJC (PIT 2026).xlsx",
+      "sheet": "Quantidade por secretaria",
+      "rows": 26
+    },
+    {
+      "file": "Indicadores SJC (PIT 2026).xlsx",
+      "sheet": "Todas as normas",
+      "rows": 409
+    },
+    {
+      "file": "SEQV - Ciclo 3 - BSC - Controle (10-09-2025).xlsx",
+      "sheet": "Plan1",
+      "rows": 32,
+      "merged": [
+        "F2:G2",
+        "A11:A16",
+        "A2:B2",
+        "A1:G1",
+        "C2:D2",
+        "A17:A18",
+        "A4:A10",
+        "A19:A25",
+        "A27:B27"
+      ]
+    },
+    {
+      "file": "Sistema da URBAM - Indicadores_PPA_2026_2029.xlsx",
+      "sheet": "Indicadores",
+      "rows": 287
+    },
+    {
+      "file": "Sistema da URBAM - Indicadores_PPA_2026_2029.xlsx",
+      "sheet": "Indicadores_PPA_2026_2029",
+      "rows": 148
+    },
+    {
+      "file": "Sistema da URBAM - Indicadores_PPA_2026_2029.xlsx",
+      "sheet": "Descricao_Unidade_Medida",
+      "rows": 141
+    }
+  ],
+  "recordCount": 2350
+}

@@ -1,0 +1,44 @@
+{
+  "ontologyVersion": "0.1.0",
+  "generatedAt": "2026-12-18",
+  "sources": [
+    "Base IEGM - 2024 _ 2025.xlsx",
+    "Indicadores SJC (PIT 2026).xlsx",
+    "SEQV - Ciclo 3 - BSC - Controle (10-09-2025).xlsx",
+    "Sistema da URBAM - Indicadores_PPA_2026_2029.xlsx"
+  ],
+  "counts": {
+    "sourceRecords": 2350,
+    "entities": 1664,
+    "indicators": 669,
+    "questions": 617,
+    "requirements": 169,
+    "ppaActions": 126,
+    "ppaRevenues": 17,
+    "ppaPrograms": 26,
+    "organizations": 31,
+    "themes": 39,
+    "concepts": 771,
+    "results": 972,
+    "relations": 4607,
+    "relationsDocumented": 2719,
+    "relationsInferred": 1888,
+    "twinCandidates": 52,
+    "isoTitleTwins": 52,
+    "pendingValidation": 1888,
+    "diagnostics": 20,
+    "blockedIndicators": 8,
+    "ppaShiftedDescriptions": 35,
+    "iegmRows": 894,
+    "isoIndicators": 409,
+    "seqvStrategies": 22
+  },
+  "qualityRules": [
+    "Não inventar dados ausentes.",
+    "Diferenciar documentado vs inferido.",
+    "PPA: descrição oficial da lista; leitura pode estar deslocada.",
+    "ISO 23.01: metodologia de Todas as normas, com ambiguidade sinalizada.",
+    "Resultados anômalos bloqueados para análise.",
+    "BSC SEQV: só unidade, sem pessoas."
+  ]
+}

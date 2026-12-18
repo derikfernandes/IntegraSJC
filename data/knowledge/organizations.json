@@ -1,0 +1,339 @@
+[
+  {
+    "id": "org:side",
+    "type": "Organizacao",
+    "sigla": "SIDE",
+    "name": "Secretaria de Desenvolvimento Econômico",
+    "natureza": "secretaria",
+    "aliases": [
+      "SIDE",
+      "SIDE - Desenvolvimento Econômico",
+      "side"
+    ]
+  },
+  {
+    "id": "org:sgaf",
+    "type": "Organizacao",
+    "sigla": "SGAF",
+    "name": "Secretaria de Gestão Administrativa e Finanças",
+    "natureza": "secretaria",
+    "aliases": [
+      "SGAF",
+      "SGAF - Gestão Administrativa e Finanças",
+      "sgaf"
+    ]
+  },
+  {
+    "id": "org:sec",
+    "type": "Organizacao",
+    "sigla": "SEC",
+    "name": "Secretaria de Educação e Cidadania",
+    "natureza": "secretaria",
+    "aliases": [
+      "SEC",
+      "SEC - Educação e Cidadania",
+      "sec"
+    ]
+  },
+  {
+    "id": "org:edp",
+    "type": "Organizacao",
+    "sigla": "EDP",
+    "name": "EDP",
+    "natureza": "concessionaria",
+    "aliases": [
+      "EDP"
+    ]
+  },
+  {
+    "id": "org:comgas",
+    "type": "Organizacao",
+    "sigla": "COMGAS",
+    "name": "COMGAS",
+    "natureza": "concessionaria",
+    "aliases": [
+      "COMGAS"
+    ]
+  },
+  {
+    "id": "org:pit",
+    "type": "Organizacao",
+    "sigla": "PIT",
+    "name": "PIT",
+    "natureza": "orgao",
+    "aliases": [
+      "PIT"
+    ]
+  },
+  {
+    "id": "org:seurbs",
+    "type": "Organizacao",
+    "sigla": "SEURBS",
+    "name": "Secretaria de Urbanismo e Sustentabilidade",
+    "natureza": "secretaria",
+    "aliases": [
+      "SEURBS",
+      "SEURBS - Urbanismo e Sustentabilidade",
+      "seurbs"
+    ]
+  },
+  {
+    "id": "org:sepac",
+    "type": "Organizacao",
+    "sigla": "SEPAC",
+    "name": "Secretaria de Proteção e Apoio ao Cidadão",
+    "natureza": "secretaria",
+    "aliases": [
+      "SEPAC",
+      "SEPAC - Secretaria de Proteção e Apoio ao Cidadão",
+      "sepac"
+    ]
+  },
+  {
+    "id": "org:sg",
+    "type": "Organizacao",
+    "sigla": "SG",
+    "name": "Secretaria de Governança",
+    "natureza": "secretaria",
+    "aliases": [
+      "SG",
+      "SG - Secretaria de Governança",
+      "sg"
+    ]
+  },
+  {
+    "id": "org:saj",
+    "type": "Organizacao",
+    "sigla": "SAJ",
+    "name": "Secretaria de Assuntos Jurídicos",
+    "natureza": "secretaria",
+    "aliases": [
+      "SAJ",
+      "saj"
+    ]
+  },
+  {
+    "id": "org:ss",
+    "type": "Organizacao",
+    "sigla": "SS",
+    "name": "Secretaria de Saúde",
+    "natureza": "secretaria",
+    "aliases": [
+      "SS",
+      "SS - Saúde",
+      "ss"
+    ]
+  },
+  {
+    "id": "org:sasc",
+    "type": "Organizacao",
+    "sigla": "SASC",
+    "name": "Secretaria de Apoio Social ao Cidadão",
+    "natureza": "secretaria",
+    "aliases": [
+      "SASC",
+      "SASC - Apoio Social ao Cidadão",
+      "sasc"
+    ]
+  },
+  {
+    "id": "org:shrf",
+    "type": "Organizacao",
+    "sigla": "SHRF",
+    "name": "SHRF",
+    "natureza": "secretaria",
+    "aliases": [
+      "SHRF",
+      "shrf"
+    ]
+  },
+  {
+    "id": "org:seqv",
+    "type": "Organizacao",
+    "sigla": "SEQV",
+    "name": "Secretaria de Esporte e Qualidade de Vida",
+    "natureza": "secretaria",
+    "aliases": [
+      "SEQV",
+      "SEQV - Esporte e Qualidade de vida",
+      "seqv"
+    ]
+  },
+  {
+    "id": "org:urbam",
+    "type": "Organizacao",
+    "sigla": "URBAM",
+    "name": "URBAM",
+    "natureza": "empresa_publica",
+    "aliases": [
+      "URBAM"
+    ]
+  },
+  {
+    "id": "org:fccr",
+    "type": "Organizacao",
+    "sigla": "FCCR",
+    "name": "Fundação Cultural Cassiano Ricardo",
+    "natureza": "fundacao",
+    "aliases": [
+      "FCCR",
+      "Fundação Cultural Cassiano Ricardo",
+      "fccr"
+    ]
+  },
+  {
+    "id": "org:semob",
+    "type": "Organizacao",
+    "sigla": "SEMOB",
+    "name": "Secretaria de Mobilidade",
+    "natureza": "secretaria",
+    "aliases": [
+      "SEMOB",
+      "SEMOB - Secretaria de Mobilidade",
+      "semob"
+    ]
+  },
+  {
+    "id": "org:ss-sasc",
+    "type": "Organizacao",
+    "sigla": "SS / SASC",
+    "name": "SS / SASC",
+    "natureza": "secretaria",
+    "aliases": [
+      "SS / SASC"
+    ]
+  },
+  {
+    "id": "org:sabesp",
+    "type": "Organizacao",
+    "sigla": "SABESP",
+    "name": "SABESP",
+    "natureza": "concessionaria",
+    "aliases": [
+      "SABESP"
+    ]
+  },
+  {
+    "id": "org:so",
+    "type": "Organizacao",
+    "sigla": "SO",
+    "name": "SO",
+    "natureza": "secretaria",
+    "aliases": [
+      "SO"
+    ]
+  },
+  {
+    "id": "org:smc",
+    "type": "Organizacao",
+    "sigla": "SMC",
+    "name": "Secretaria de Manutenção da Cidade",
+    "natureza": "secretaria",
+    "aliases": [
+      "SMC",
+      "SMC - Secretaria de Manutenção da Cidade",
+      "smc"
+    ]
+  },
+  {
+    "id": "org:compdec",
+    "type": "Organizacao",
+    "sigla": "COMPDEC",
+    "name": "COMPDEC / Defesa Civil",
+    "natureza": "orgao",
+    "aliases": [
+      "COMPDEC\n (Defesa Civil)"
+    ]
+  },
+  {
+    "id": "org:fipe",
+    "type": "Organizacao",
+    "sigla": "FIPE",
+    "name": "FIPE",
+    "natureza": "orgao_externo",
+    "aliases": [
+      "FIPE"
+    ]
+  },
+  {
+    "id": "org:agencia-ambiental",
+    "type": "Organizacao",
+    "sigla": "Agência Ambiental",
+    "name": "Agência Ambiental",
+    "natureza": "orgao_externo",
+    "aliases": [
+      "Agência Ambiental"
+    ]
+  },
+  {
+    "id": "org:fhas",
+    "type": "Organizacao",
+    "sigla": "FHAS",
+    "name": "Fundação Hélio Augusto de Souza",
+    "natureza": "fundacao",
+    "aliases": [
+      "Fundação Hélio Augusto de Souza",
+      "fhas"
+    ]
+  },
+  {
+    "id": "org:gabinete",
+    "type": "Organizacao",
+    "sigla": "Gabinete",
+    "name": "Gabinete do Prefeito",
+    "natureza": "orgao",
+    "aliases": [
+      "gabinete do prefeito"
+    ]
+  },
+  {
+    "id": "org:gestao-obras",
+    "type": "Organizacao",
+    "sigla": "Gestão de Obras",
+    "name": "Gestão de Obras (código 35 na aba de leitura do PPA)",
+    "natureza": "secretaria",
+    "aliases": [
+      "gestao de obras"
+    ]
+  },
+  {
+    "id": "org:camara",
+    "type": "Organizacao",
+    "sigla": "Câmara",
+    "name": "Câmara Municipal de São José dos Campos",
+    "natureza": "poder_legislativo",
+    "aliases": [
+      "camara"
+    ]
+  },
+  {
+    "id": "org:ipsm",
+    "type": "Organizacao",
+    "sigla": "IPSM",
+    "name": "Instituto de Previdência do Servidor Municipal",
+    "natureza": "instituto",
+    "aliases": [
+      "ipsm"
+    ]
+  },
+  {
+    "id": "org:cgm",
+    "type": "Organizacao",
+    "sigla": "CGM",
+    "name": "Controladoria Geral do Município",
+    "natureza": "orgao",
+    "aliases": [
+      "CGM"
+    ]
+  },
+  {
+    "id": "org:sgo",
+    "type": "Organizacao",
+    "sigla": "SGO",
+    "name": "SGO",
+    "natureza": "secretaria",
+    "aliases": [
+      "SGO"
+    ]
+  }
+]
