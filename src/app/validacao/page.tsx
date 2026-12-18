@@ -1,5 +1,13 @@
 import { ValidationQueue } from "@/components/ValidationQueue";
-import { db, labelOf } from "@/lib/data";
+import { db, instrumentLabel, labelOf } from "@/lib/data";
+
+function queueLabel(id: string): string {
+  const e = db().entityById.get(id);
+  if (!e) return id;
+  const inst = e.instrument ? instrumentLabel(e.instrument) : "";
+  const code = e.code ? ` · ${e.code}` : "";
+  return `${inst ? inst + code + " — " : ""}${labelOf(id)}`;
+}
 
 export default function ValidationPage() {
   const { relations, manifest } = db();
@@ -17,8 +25,8 @@ export default function ValidationPage() {
       id: r.id,
       from: r.from,
       to: r.to,
-      fromLabel: labelOf(r.from),
-      toLabel: labelOf(r.to),
+      fromLabel: queueLabel(r.from),
+      toLabel: queueLabel(r.to),
       type: r.type,
       origin: r.origin,
       justification: r.justification,

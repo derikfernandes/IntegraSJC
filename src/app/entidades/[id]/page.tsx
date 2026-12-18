@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { db, labelOf, REL_LABEL, TYPE_LABEL } from "@/lib/data";
+import { db, instrumentLabel, labelOf, REL_LABEL, TYPE_LABEL } from "@/lib/data";
+
+function formatNumber(v: unknown): string {
+  if (v === null || v === undefined || v === "") return "—";
+  if (typeof v === "number") return new Intl.NumberFormat("pt-BR").format(v);
+  return String(v);
+}
 
 export default async function EntityDetail({
   params,
@@ -25,6 +31,7 @@ export default async function EntityDetail({
         {e.blockedForAnalysis ? <> · <span className="badge block">bloqueado para análise</span></> : null}
       </p>
       {e.blockReason && <div className="alert high">{e.blockReason}</div>}
+      {e.nameOrigin && <div className="alert">{e.nameOrigin.charAt(0).toUpperCase() + e.nameOrigin.slice(1)}. O nome-chave não descreve o conteúdo da ação.</div>}
       {(e.notes || []).map((n) => (
         <div className="alert" key={n}>{n}</div>
       ))}
@@ -35,13 +42,15 @@ export default async function EntityDetail({
           <table>
             <tbody>
               {[
-                ["Instrumento", e.instrument],
+                ["Instrumento", instrumentLabel(e.instrument)],
                 ["Código", e.code],
-                ["Grupo / programa", e.group || e.program],
+                ["Grupo / programa", e.group || (e.program ? `${e.program} · ${labelOf(`prog:ppa:${e.program}`)}` : undefined)],
                 ["Unidade", e.unit],
                 ["Tema", e.theme ? labelOf(e.theme) : e.theme],
                 ["Conceito", e.concept ? labelOf(e.concept) : e.concept],
-                ["Organização", e.organization ? labelOf(e.organization) : "—"],
+                ["Organização", e.organization ? labelOf(e.organization) : e.type === "Acao" ? "A linha da ação não traz nome de organização; só códigos de órgão, UO e UE no registro original." : "—"],
+                ["Metas físicas (4 anos)", e.metasFisicas ? e.metasFisicas.map((v) => String(v ?? "—")).join(" · ") : undefined],
+                ["Custos financeiros (4 anos)", e.custos ? e.custos.map((v) => formatNumber(v)).join(" · ") : undefined],
                 ["Segmento ISO", e.segment],
                 ["Classificação", e.classificationOrigin],
                 ["Tipo original", e.kind || e.dataType || e.controlType],

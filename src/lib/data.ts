@@ -8,6 +8,17 @@ import type {
   ResultRow,
   SourceRecord,
 } from "./types";
+import { conceptDisplay, themeDisplay } from "./labels";
+
+export {
+  INSTRUMENT_LABEL,
+  REL_LABEL,
+  THEME_DISPLAY,
+  TYPE_LABEL,
+  conceptDisplay,
+  instrumentLabel,
+  themeDisplay,
+} from "./labels";
 
 const ROOT = process.cwd();
 
@@ -87,49 +98,7 @@ export function db() {
 export function labelOf(id: string): string {
   const e = db().entityById.get(id);
   if (!e) return id;
+  if (e.type === "Tema") return themeDisplay(e.id, e.name);
+  if (e.type === "Conceito") return conceptDisplay(e.name) || e.id;
   return e.name || e.sigla || id;
 }
-
-export const INSTRUMENT_LABEL: Record<string, string> = {
-  "inst:iegm": "IEGM",
-  "inst:ppa": "PPA 2026–2029",
-  "inst:iso37120": "ISO 37120",
-  "inst:iso37122": "ISO 37122",
-  "inst:iso37123": "ISO 37123",
-  "inst:iso37125": "ISO 37125",
-  "inst:pe-seqv": "PE SEQV",
-};
-
-export const TYPE_LABEL: Record<string, string> = {
-  Indicador: "Indicador",
-  Pergunta: "Pergunta de avaliação",
-  Requisito: "Requisito",
-  Comentario: "Comentário",
-  Programa: "Programa",
-  Acao: "Ação",
-  Receita: "Receita",
-  Estrategia: "Estratégia",
-  Perspectiva: "Perspectiva",
-  Organizacao: "Organização",
-  Tema: "Tema",
-  Conceito: "Conceito",
-  Instrumento: "Instrumento",
-};
-
-export const REL_LABEL: Record<string, string> = {
-  equivalencia: "Equivalência",
-  equivalencia_parcial: "Equivalência parcial",
-  decomposicao: "Decomposição",
-  dependencia: "Dependência",
-  contribuicao: "Contribuição",
-  relacao_tematica: "Relação temática",
-  hierarquia: "Hierarquia",
-  responsabilidade: "Responsabilidade",
-  mensuracao: "Mensuração",
-  vinculacao: "Vinculação",
-  dependencia_pergunta: "Dependência de pergunta",
-  mesmo_codigo_programas_distintos: "Mesmo código em programas distintos",
-  contradicao_descricao: "Contradição de descrição",
-  candidato_gemeo: "Candidato a gêmeo",
-  evidencia_insuficiente: "Evidência insuficiente",
-};

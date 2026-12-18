@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { db, INSTRUMENT_LABEL, labelOf, REL_LABEL } from "@/lib/data";
+import { db, INSTRUMENT_LABEL, labelOf, REL_LABEL, TYPE_LABEL } from "@/lib/data";
 import type { Entity } from "@/lib/types";
 
 function Panel({ e }: { e: Entity | undefined }) {
@@ -8,7 +8,7 @@ function Panel({ e }: { e: Entity | undefined }) {
   const results = data.resultsByIndicator.get(e.id) || [];
   return (
     <div className="card">
-      <div className="small muted">{e.id}</div>
+      <div className="small muted">{TYPE_LABEL[e.type] || e.type}{e.instrument ? ` · ${INSTRUMENT_LABEL[e.instrument] || e.instrument}` : ""}{e.code ? ` · ${e.code}` : ""}</div>
       <h2>{e.name || e.id}</h2>
       {e.blockedForAnalysis && <div className="alert high">{e.blockReason}</div>}
       <p className="small"><strong>Instrumento:</strong> {e.instrument ? INSTRUMENT_LABEL[e.instrument] || e.instrument : "—"}</p>

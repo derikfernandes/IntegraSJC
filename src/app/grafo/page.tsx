@@ -1,5 +1,5 @@
 import { GraphView } from "@/components/GraphView";
-import { db, labelOf } from "@/lib/data";
+import { db, instrumentLabel, labelOf } from "@/lib/data";
 
 const DEFAULT = "ind:iso37120:05.01";
 const HIDDEN = new Set(["responsabilidade", "mensuracao", "relacao_tematica"]);
@@ -19,11 +19,18 @@ export default async function GraphPage({
     nodeIds.add(r.from);
     nodeIds.add(r.to);
   }
-  const nodes = [...nodeIds].map((nid) => ({
-    id: nid,
-    label: `${data.entityById.get(nid)?.code ? data.entityById.get(nid)?.code + " · " : ""}${labelOf(nid)}`,
-    type: data.entityById.get(nid)?.type || "?",
-  }));
+  const nodes = [...nodeIds].map((nid) => {
+    const ent = data.entityById.get(nid);
+    const inst = ent?.instrument ? instrumentLabel(ent.instrument) : "";
+    const code = ent?.code ? `${ent.code} · ` : "";
+    return {
+      id: nid,
+      label: `${inst ? inst + " · " : ""}${code}${labelOf(nid)}`,
+      type: ent?.type || "?",
+      blocked: Boolean(ent?.blockedForAnalysis),
+    };
+  });
+  const seedBlocked = Boolean(data.entityById.get(seed)?.blockedForAnalysis);
   const seeds = [
     { id: "ind:iso37120:05.01", label: "ISO 37120 05.01 — desemprego" },
     { id: "ind:iso37125:07.01", label: "ISO 37125 07.01 — desemprego" },
@@ -44,6 +51,9 @@ export default async function GraphPage({
         tracejada. O grafo consolidado da operação futura só deve absorver o que
         for validado; aqui os candidatos ainda estão visíveis para análise.
       </p>
+      {seedBlocked && (
+        <div className="alert high">O nó central está bloqueado para análise. O grafo mostra o contexto, sem usar o resultado como evidência.</div>
+      )}
       <GraphView seed={seed} nodes={nodes} edges={useful} seeds={seeds} />
     </>
   );

@@ -17,6 +17,12 @@ const STATUS_LABEL: Record<string, string> = {
   rejeitada: "Rejeitadas",
   reclassificada: "Reclassificadas",
 };
+const STATUS_ITEM: Record<string, string> = {
+  pendente: "Pendente",
+  aceita: "Aceita",
+  rejeitada: "Rejeitada",
+  reclassificada: "Reclassificada",
+};
 
 type Item = {
   id: string;
@@ -106,19 +112,29 @@ export function ValidationQueue({ items }: { items: Item[] }) {
                 <tr key={it.id}>
                   <td className="small">
                     <div>{REL_LABEL[it.type] || it.type} · {it.origin}</div>
-                    <div>{it.from} — {it.fromLabel}</div>
-                    <div>{it.to} — {it.toLabel}</div>
+                    <div>{it.fromLabel}</div>
+                    <div>{it.toLabel}</div>
                     <Link href={`/gemeos/comparar?a=${encodeURIComponent(it.from)}&b=${encodeURIComponent(it.to)}`}>Comparar</Link>
                     {it.confidence != null && <div className="muted">confiança {it.confidence}</div>}
                   </td>
                   <td className="small">{it.justification}</td>
                   <td>
-                    <div className="small">{STATUS_LABEL[st] || st}</div>
+                    <div className="small"><strong>{STATUS_ITEM[st] || st}</strong></div>
                     <div className="filters">
-                      <button className="ok" onClick={() => save({ ...decisions, [it.id]: "aceita" })}>Aceitar</button>
-                      <button className="danger" onClick={() => save({ ...decisions, [it.id]: "rejeitada" })}>Rejeitar</button>
-                      <button className="secondary" onClick={() => save({ ...decisions, [it.id]: "reclassificada" })}>Reclassificar</button>
+                      <button className="ok" aria-pressed={st === "aceita"} onClick={() => save({ ...decisions, [it.id]: "aceita" })}>Aceitar</button>
+                      <button className="danger" aria-pressed={st === "rejeitada"} onClick={() => save({ ...decisions, [it.id]: "rejeitada" })}>Rejeitar</button>
+                      <button className="secondary" aria-pressed={st === "reclassificada"} onClick={() => save({ ...decisions, [it.id]: "reclassificada" })}>Reclassificar</button>
+                      {st !== "pendente" && (
+                        <button className="secondary" onClick={() => {
+                          const next = { ...decisions };
+                          delete next[it.id];
+                          save(next);
+                        }}>Voltar a pendente</button>
+                      )}
                     </div>
+                    {it.type === "evidencia_insuficiente" && (
+                      <p className="muted small">Aceitar aqui registra a leitura humana. Não transforma o par em equivalência confirmada.</p>
+                    )}
                   </td>
                 </tr>
               );

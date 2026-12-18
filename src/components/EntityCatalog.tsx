@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { instrumentLabel, TYPE_LABEL } from "@/lib/labels";
 
 type Row = {
   id: string;
@@ -43,13 +44,13 @@ export function EntityCatalog({
         <select value={type} onChange={(e) => setType(e.target.value)}>
           <option value="">Todos os tipos</option>
           {types.map((t) => (
-            <option key={t} value={t}>{({ Acao: "Ação", Comentario: "Comentário", Organizacao: "Organização", Estrategia: "Estratégia", Perspectiva: "Perspectiva" } as Record<string, string>)[t] || t}</option>
+            <option key={t} value={t}>{TYPE_LABEL[t] || t}</option>
           ))}
         </select>
         <select value={inst} onChange={(e) => setInst(e.target.value)}>
           <option value="">Todos os instrumentos</option>
           {instruments.map((t) => (
-            <option key={t} value={t}>{t.replace("inst:", "")}</option>
+            <option key={t} value={t}>{instrumentLabel(t)}</option>
           ))}
         </select>
         <span className="muted small">{filtered.length} registros</span>
@@ -67,12 +68,12 @@ export function EntityCatalog({
           <tbody>
             {filtered.slice(0, 250).map((r) => (
               <tr key={r.id}>
-                <td>{r.type}{r.blockedForAnalysis ? <> <span className="badge block">bloqueado</span></> : null}</td>
+                <td>{TYPE_LABEL[r.type] || r.type}{r.blockedForAnalysis ? <> <span className="badge block">bloqueado</span></> : null}</td>
                 <td className="small">{r.code || "—"}</td>
                 <td>
                   <Link href={`/entidades/${encodeURIComponent(r.id)}`}>{r.name || r.id}</Link>
                 </td>
-                <td className="small">{r.instrument ? r.instrument.replace("inst:", "") : "—"}</td>
+                <td className="small">{instrumentLabel(r.instrument)}</td>
               </tr>
             ))}
           </tbody>

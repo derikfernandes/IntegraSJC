@@ -20,7 +20,7 @@ export default async function InstrumentDetail({
     <>
       <p className="small"><Link href="/instrumentos">Instrumentos</Link></p>
       <h1>{inst.name}</h1>
-      <p className="lead">{inst.kind} · {inst.orgao} · {inst.id}</p>
+      <p className="lead">{inst.kind} · {inst.orgao}</p>
       <div className="card">
         {versions.map((v) => (
           <div key={v.id} className="small">
@@ -35,7 +35,7 @@ export default async function InstrumentDetail({
             <tr><th>Tipo</th><th>Código</th><th>Nome</th></tr>
           </thead>
           <tbody>
-            {list.slice(0, 400).map((e) => (
+            {list.map((e) => (
               <tr key={e.id}>
                 <td>{TYPE_LABEL[e.type] || e.type}</td>
                 <td className="small">{e.code || "—"}</td>
@@ -47,7 +47,6 @@ export default async function InstrumentDetail({
           </tbody>
         </table>
       </div>
-      {list.length > 400 && <p className="muted small">Mostrando 400 de {list.length}. Use o catálogo de entidades para filtrar.</p>}
     </>
   );
 }
