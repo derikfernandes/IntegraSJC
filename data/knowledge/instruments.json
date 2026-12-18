@@ -1,0 +1,81 @@
+{
+  "instruments": [
+    {
+      "id": "inst:iegm",
+      "type": "Instrumento",
+      "kind": "Indice",
+      "name": "IEGM",
+      "orgao": "TCE-SP"
+    },
+    {
+      "id": "inst:ppa",
+      "type": "Instrumento",
+      "kind": "Plano",
+      "name": "PPA 2026-2029",
+      "orgao": "Município de São José dos Campos"
+    },
+    {
+      "id": "inst:iso37120",
+      "type": "Instrumento",
+      "kind": "Norma",
+      "name": "ISO 37120",
+      "orgao": "ISO"
+    },
+    {
+      "id": "inst:iso37122",
+      "type": "Instrumento",
+      "kind": "Norma",
+      "name": "ISO 37122",
+      "orgao": "ISO"
+    },
+    {
+      "id": "inst:iso37123",
+      "type": "Instrumento",
+      "kind": "Norma",
+      "name": "ISO 37123",
+      "orgao": "ISO"
+    },
+    {
+      "id": "inst:iso37125",
+      "type": "Instrumento",
+      "kind": "Norma",
+      "name": "ISO 37125",
+      "orgao": "ISO"
+    },
+    {
+      "id": "inst:pe-seqv",
+      "type": "Instrumento",
+      "kind": "Plano",
+      "name": "Planejamento estratégico SEQV — Ciclo 3",
+      "orgao": "SEQV"
+    }
+  ],
+  "versions": [
+    {
+      "id": "ver:iegm:2024-2025",
+      "instrument": "inst:iegm",
+      "label": "Arquivo 2024/2025",
+      "file": "Base IEGM - 2024 _ 2025.xlsx"
+    },
+    {
+      "id": "ver:ppa:2026-2029",
+      "instrument": "inst:ppa",
+      "label": "PPA 2026-2029 PLAN-PPA-INICIAL",
+      "file": "Sistema da URBAM - Indicadores_PPA_2026_2029.xlsx",
+      "lei": "11193/2025",
+      "xmlDate": "2026-02-02"
+    },
+    {
+      "id": "ver:iso:pit-2026",
+      "instrument": "inst:iso37120",
+      "label": "PIT 2026",
+      "file": "Indicadores SJC (PIT 2026).xlsx"
+    },
+    {
+      "id": "ver:pe-seqv:ciclo-3",
+      "instrument": "inst:pe-seqv",
+      "label": "Ciclo 3 — 10/09/2025",
+      "file": "SEQV - Ciclo 3 - BSC - Controle (10-09-2025).xlsx"
+    }
+  ]
+}

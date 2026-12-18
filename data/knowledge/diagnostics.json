@@ -1,0 +1,219 @@
+[
+  {
+    "id": "diag:iso-nota:37120:12.02",
+    "severity": "info",
+    "title": "Nota na coluna sem cabeçalho — ISO 37120 12.02",
+    "detail": "SHRF coleta os dados de número de moradias",
+    "evidence": [
+      "reg:iso:37120:54"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:iso-nota:37120:15.03",
+    "severity": "info",
+    "title": "Nota na coluna sem cabeçalho — ISO 37120 15.03",
+    "detail": "SS passou para SEPAC",
+    "evidence": [
+      "reg:iso:37120:76"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:iso-nota:37123:05.01",
+    "severity": "info",
+    "title": "Nota na coluna sem cabeçalho — ISO 37123 05.01",
+    "detail": "SMC diz que Defesa Civil ou SEPAC",
+    "evidence": [
+      "reg:iso:37123:2"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:iso37120:23.01",
+    "severity": "alta",
+    "title": "ISO 37120 código 23.01 — contradição de descrição",
+    "detail": "Decisão: metodologia da aba Todas as normas. Título da aba 37120 contradiz essa metodologia. A metodologia de Todas as normas para 23.01 é idêntica à de 22.04. Os resultados 100 / 100 / 97,22 coincidem com 23.02, não com 22.01 nem 22.04. Segmento na aba Todas as normas: Água.",
+    "evidence": [
+      "reg:iso:37120:123",
+      "reg:iso:todas-as-normas:123"
+    ],
+    "origin": "documentada",
+    "ambiguity": true
+  },
+  {
+    "id": "diag:ppa-instituicao:143",
+    "severity": "info",
+    "title": "Linha de instituição na aba de leitura",
+    "detail": "Instituição: Fundação Cultural Cassiano Ricardo",
+    "evidence": [
+      "reg:ppa:leitura:143"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:ppa-instituicao:150",
+    "severity": "info",
+    "title": "Linha de instituição na aba de leitura",
+    "detail": "Insituição: Fundação Hélio Augusto de Souza",
+    "evidence": [
+      "reg:ppa:leitura:150"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:ppa:codigo-42",
+    "severity": "media",
+    "title": "Código 42 presente na lista e ausente nas 144 linhas de indicador",
+    "detail": "A lista oficial traz o código 42: ATENDIMENTO AO PÚBLICO. Não há linha de indicador com esse código na aba Indicadores.",
+    "evidence": [
+      "reg:ppa:lista:13"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:seqv:perspectiva-3",
+    "severity": "media",
+    "title": "BSC SEQV sem Perspectiva 3 e sem missão, visão e valores preenchidos",
+    "detail": "Há Perspectiva 1, 2 e 4. As linhas 17–18 não têm rótulo. Missão, visão e valores estão só como rótulo.",
+    "evidence": [
+      "reg:seqv:plan1:2",
+      "reg:seqv:plan1:17"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:anomalia:ind:iso37120:05.04",
+    "severity": "alta",
+    "title": "Resultado ou descrição bloqueados — ind:iso37120:05.04",
+    "detail": "Resultado 2025 = 84,83 após 15,17 em 2023 e 2024. Bloqueado para análise.",
+    "evidence": [
+      "reg:iso:37120:5",
+      "reg:iso:todas-as-normas:5"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:anomalia:ind:iso37120:06.02",
+    "severity": "alta",
+    "title": "Resultado ou descrição bloqueados — ind:iso37120:06.02",
+    "detail": "Taxas de sobrevivência acima de 100 em 2023–2025. Bloqueado para análise.",
+    "evidence": [
+      "reg:iso:37120:14",
+      "reg:iso:todas-as-normas:14"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:anomalia:ind:iso37120:06.03",
+    "severity": "alta",
+    "title": "Resultado ou descrição bloqueados — ind:iso37120:06.03",
+    "detail": "Taxa de sobrevivência 2025 = 106,75. Bloqueado para análise.",
+    "evidence": [
+      "reg:iso:37120:15",
+      "reg:iso:todas-as-normas:15"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:anomalia:ind:iso37120:06.06",
+    "severity": "alta",
+    "title": "Resultado ou descrição bloqueados — ind:iso37120:06.06",
+    "detail": "Série 11.788,93 / 853,37 / 894,75. Bloqueado para análise.",
+    "evidence": [
+      "reg:iso:37120:18",
+      "reg:iso:todas-as-normas:18"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:anomalia:ind:iso37120:07.01",
+    "severity": "alta",
+    "title": "Resultado ou descrição bloqueados — ind:iso37120:07.01",
+    "detail": "Resultado 2025 = 0,28 após 31,08 e 35,12. Bloqueado para análise.",
+    "evidence": [
+      "reg:iso:37120:19",
+      "reg:iso:todas-as-normas:19"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:anomalia:ind:iso37120:08.09",
+    "severity": "alta",
+    "title": "Resultado ou descrição bloqueados — ind:iso37120:08.09",
+    "detail": "Três anos 'Não Atingido' com status 'Melhorou'. Bloqueado para análise.",
+    "evidence": [
+      "reg:iso:37120:36",
+      "reg:iso:todas-as-normas:36"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:anomalia:ind:iso37122:16.01",
+    "severity": "alta",
+    "title": "Resultado ou descrição bloqueados — ind:iso37122:16.01",
+    "detail": "Resultado 2025 = 1.528 em indicador de porcentagem. Bloqueado para análise.",
+    "evidence": [
+      "reg:iso:37122:39",
+      "reg:iso:todas-as-normas:167"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:anomalia:ind:iso37120:23.01",
+    "severity": "alta",
+    "title": "Resultado ou descrição bloqueados — ind:iso37120:23.01",
+    "detail": "Título, metodologia e série de resultados contradizem-se. Bloqueado para análise.",
+    "evidence": [
+      "reg:iso:37120:123",
+      "reg:iso:todas-as-normas:123"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:ppa:texto-deslocado",
+    "severity": "alta",
+    "title": "Descrições deslocadas na aba de leitura do PPA",
+    "detail": "35 linhas de indicador na aba de leitura têm descrição diferente da lista oficial. A descrição adotada é a da aba Descricao_Unidade_Medida.",
+    "evidence": [
+      "reg:ppa:leitura:84",
+      "reg:ppa:leitura:81",
+      "reg:ppa:lista:57",
+      "reg:ppa:lista:98"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:iso:codigo-data",
+    "severity": "media",
+    "title": "Códigos ISO convertidos em data pelo Excel",
+    "detail": "Nas abas de norma, vários códigos foram gravados como data. A reconstrução usa dia.mês (e ano com 2 dígitos quando o ano não é 2025).",
+    "evidence": [
+      "reg:iso:37120:2"
+    ],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:ausentes",
+    "severity": "info",
+    "title": "Bases não entregues nesta fase",
+    "detail": "ODS, PDDI, Plano de Gestão, Planos Municipais, POP e PE das demais secretarias não foram carregados. Não há planejamento de bases novas nesta entrega. O PDDI aparece só como menção.",
+    "evidence": [],
+    "origin": "documentada"
+  },
+  {
+    "id": "diag:iso37125:sem-secretaria",
+    "severity": "media",
+    "title": "ISO 37125 com indicadores sem secretaria",
+    "detail": "6 indicadores da ISO 37125 estão sem organização responsável na planilha.",
+    "evidence": [
+      "reg:iso:37125:8",
+      "reg:iso:37125:38",
+      "reg:iso:37125:45",
+      "reg:iso:37125:128",
+      "reg:iso:37125:130",
+      "reg:iso:37125:134"
+    ],
+    "origin": "documentada"
+  }
+]

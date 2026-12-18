@@ -1,0 +1,60 @@
+[
+  {
+    "id": "an:metodo",
+    "title": "Método de classificação e cruzamento",
+    "author": "IA do Cursor",
+    "date": "2026-12-18",
+    "method": [
+      "Carga fiel de todas as abas, com registro de origem (arquivo, aba, linha).",
+      "Normalização só na entidade: código ISO reconstruído, descrição PPA pela lista oficial, organizações unificadas por apelido.",
+      "Tema ISO usa o segmento documentado da aba Todas as normas quando existe. ISO 37125 não tem segmento; o tema foi inferido pelo título.",
+      "Tema IEGM usa o grupo documentado. Tipo pergunta/requisito/indicador e conceito foram lidos no texto de cada uma das 894 linhas.",
+      "Tema PPA usa o programa documentado; conceito e tipo entrega vs indicador foram lidos na descrição oficial.",
+      "Gêmeos ISO: título normalizado igual. Equivalência nunca confirmada nesta entrega.",
+      "Cruzamentos entre instrumentos: pares curados após leitura, sempre com evidência de arquivo/aba/linha.",
+      "Resultados anômalos e o 23.01 ficam bloqueados para análise."
+    ],
+    "limits": [
+      "Não houve consulta à norma ISO externa, ao manual do IEGM nem à lei do PPA.",
+      "A ISO 37125 não tem resultado nem metodologia; qualquer par com ela fica em evidência insuficiente ou candidato.",
+      "Ações do PPA não têm nome; o nome-chave não descreve o conteúdo da ação.",
+      "Similaridade numérica (ex.: SAMU 37) não foi tratada como prova de equivalência."
+    ]
+  },
+  {
+    "id": "an:23.01",
+    "title": "ISO 37120 23.01 — ambiguidade restante",
+    "author": "IA do Cursor",
+    "date": "2026-12-18",
+    "decisionApplied": "Usar a metodologia da aba Todas as normas, conforme decisão confirmada.",
+    "findings": [
+      "Aba 37120, linha 123: título 'Percentual da população da cidade atendida pela coleta de águas residuais'. Resultados 100, 100 e 97,22.",
+      "Aba Todas as normas, linha 123: metodologia de taxa de conformidade do tratamento de esgoto, texto idêntico ao de 22.04. Segmento: Água.",
+      "Aba 37120, linha 119 (22.01): título quase igual ao de 23.01, resultados 99,74 / 95,5 / 95,53, metodologia de coleta de esgoto.",
+      "Aba 37120, linha 122 (22.04): título de taxa de conformidade, resultados 57,4 / 60 / 75.",
+      "Aba 37120, linha 124 (23.02): resultados iguais aos de 23.01 (100, 100, 97,22), título de acesso a água melhorada."
+    ],
+    "ambiguity": "A decisão manda seguir Todas as normas, mas essa metodologia copia 22.04, o segmento é Água e a série copia 23.02. O conflito entre abas é real e permanece sinalizado. O indicador está bloqueado para análise."
+  },
+  {
+    "id": "an:desemprego",
+    "title": "Taxa de desemprego ISO 37120 e 37125",
+    "status": "evidencia_insuficiente",
+    "origin": "documentada no título; equivalência em aberto",
+    "detail": "ISO 37120 05.01 tem metodologia com idade ativa, força de trabalho e resultados. ISO 37125 07.01 repete o título, sem metodologia e sem resultado. Candidato a gêmeo, não equivalente confirmado."
+  },
+  {
+    "id": "an:samu",
+    "title": "SAMU no IEGM e no PPA",
+    "status": "equivalencia_parcial_pendente",
+    "origin": "inferida",
+    "detail": "Ver relação curada SAMU. Valor 37 coincide; critérios diferem."
+  },
+  {
+    "id": "an:led",
+    "title": "LED no PPA e consumo ISO",
+    "status": "contribuicao_inferida",
+    "origin": "inferida",
+    "detail": "PPA 128 vs ISO 37120 07.06 / 37125 06.04 / 37122 07.07. Contribuição é hipótese."
+  }
+]

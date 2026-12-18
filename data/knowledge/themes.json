@@ -1,0 +1,197 @@
+[
+  {
+    "id": "tema:mobilidade",
+    "type": "Tema",
+    "name": "mobilidade"
+  },
+  {
+    "id": "subtema:transporte",
+    "type": "Tema",
+    "name": "Transporte"
+  },
+  {
+    "id": "tema:economia",
+    "type": "Tema",
+    "name": "economia"
+  },
+  {
+    "id": "subtema:economia",
+    "type": "Tema",
+    "name": "Economia"
+  },
+  {
+    "id": "tema:energia",
+    "type": "Tema",
+    "name": "energia"
+  },
+  {
+    "id": "subtema:energia",
+    "type": "Tema",
+    "name": "Energia"
+  },
+  {
+    "id": "tema:meio-ambiente",
+    "type": "Tema",
+    "name": "meio ambiente"
+  },
+  {
+    "id": "subtema:clima-e-ambiente",
+    "type": "Tema",
+    "name": "Meio Ambiente e mudanças climáticas"
+  },
+  {
+    "id": "tema:habitacao",
+    "type": "Tema",
+    "name": "habitacao"
+  },
+  {
+    "id": "subtema:habitacao",
+    "type": "Tema",
+    "name": "Habitação"
+  },
+  {
+    "id": "tema:condicoes-sociais",
+    "type": "Tema",
+    "name": "condicoes sociais"
+  },
+  {
+    "id": "subtema:populacao",
+    "type": "Tema",
+    "name": "População e condições sociais"
+  },
+  {
+    "id": "subtema:residuos",
+    "type": "Tema",
+    "name": "Resíduos sólidos"
+  },
+  {
+    "id": "tema:planejamento-urbano",
+    "type": "Tema",
+    "name": "planejamento urbano"
+  },
+  {
+    "id": "subtema:planejamento-urbano",
+    "type": "Tema",
+    "name": "Planejamento urbano"
+  },
+  {
+    "id": "tema:financas",
+    "type": "Tema",
+    "name": "financas"
+  },
+  {
+    "id": "subtema:financas",
+    "type": "Tema",
+    "name": "Finanças"
+  },
+  {
+    "id": "tema:seguranca",
+    "type": "Tema",
+    "name": "seguranca"
+  },
+  {
+    "id": "subtema:seguranca",
+    "type": "Tema",
+    "name": "Segurança"
+  },
+  {
+    "id": "tema:governanca",
+    "type": "Tema",
+    "name": "governanca"
+  },
+  {
+    "id": "subtema:governanca",
+    "type": "Tema",
+    "name": "Governança"
+  },
+  {
+    "id": "tema:educacao",
+    "type": "Tema",
+    "name": "educacao"
+  },
+  {
+    "id": "subtema:educacao",
+    "type": "Tema",
+    "name": "Educação"
+  },
+  {
+    "id": "tema:saude",
+    "type": "Tema",
+    "name": "saude"
+  },
+  {
+    "id": "subtema:saude",
+    "type": "Tema",
+    "name": "Saúde"
+  },
+  {
+    "id": "tema:saneamento",
+    "type": "Tema",
+    "name": "saneamento"
+  },
+  {
+    "id": "subtema:agua",
+    "type": "Tema",
+    "name": "Água"
+  },
+  {
+    "id": "tema:alimentacao",
+    "type": "Tema",
+    "name": "alimentacao"
+  },
+  {
+    "id": "subtema:agricultura",
+    "type": "Tema",
+    "name": "Agricultura local urbana e segurança alimentar"
+  },
+  {
+    "id": "subtema:esgoto",
+    "type": "Tema",
+    "name": "Esgotos"
+  },
+  {
+    "id": "tema:esporte-cultura",
+    "type": "Tema",
+    "name": "esporte cultura"
+  },
+  {
+    "id": "subtema:esporte-cultura",
+    "type": "Tema",
+    "name": "Esporte e cultura"
+  },
+  {
+    "id": "tema:tecnologia",
+    "type": "Tema",
+    "name": "tecnologia"
+  },
+  {
+    "id": "subtema:telecomunicacao",
+    "type": "Tema",
+    "name": "Telecomunicação"
+  },
+  {
+    "id": "subtema:recreacao",
+    "type": "Tema",
+    "name": "Recreação"
+  },
+  {
+    "id": "tema:planejamento",
+    "type": "Tema",
+    "name": "planejamento"
+  },
+  {
+    "id": "tema:cidade",
+    "type": "Tema",
+    "name": "cidade"
+  },
+  {
+    "id": "tema:previdencia",
+    "type": "Tema",
+    "name": "previdencia"
+  },
+  {
+    "id": "tema:gestao",
+    "type": "Tema",
+    "name": "gestao"
+  }
+]
